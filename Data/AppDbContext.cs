@@ -1,15 +1,9 @@
-﻿using GameCatalog.Models;
+using GameCatalog.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 
 namespace GameCatalog.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options)
-    : base(options)
-    {
-    }
-
-    public DbSet<Game> Games { get; set; }
+    public DbSet<Game> Games => Set<Game>();
 }
