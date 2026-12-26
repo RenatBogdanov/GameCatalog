@@ -1,5 +1,7 @@
 # GameCatalog
 
+[![.NET CI](https://github.com/RenatBogdanov/GameCatalog/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/RenatBogdanov/GameCatalog/actions/workflows/dotnet.yml)
+
 Учебное веб-приложение на ASP.NET Core MVC для ведения каталога видеоигр.
 
 ## Стек
