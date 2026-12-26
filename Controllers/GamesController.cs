@@ -15,9 +15,10 @@ namespace GameCatalog.Controllers
         }
 
         // GET: Games
-        public async Task<IActionResult> Index(string searchString, string genre)
+        public async Task<IActionResult> Index(string? searchString, string? genre)
         {
             var genres = await _context.Games
+                .AsNoTracking()
                 .Select(g => g.Genre)
                 .Distinct()
                 .OrderBy(g => g)
@@ -27,7 +28,7 @@ namespace GameCatalog.Controllers
             ViewBag.CurrentSearch = searchString;
             ViewBag.CurrentGenre = genre;
 
-            var games = _context.Games.AsQueryable();
+            var games = _context.Games.AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrEmpty(searchString))
             {
@@ -46,7 +47,7 @@ namespace GameCatalog.Controllers
         {
             if (id == null) return NotFound();
 
-            var game = await _context.Games.FirstOrDefaultAsync(m => m.Id == id);
+            var game = await _context.Games.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
             if (game == null) return NotFound();
 
             return View(game);
@@ -77,7 +78,7 @@ namespace GameCatalog.Controllers
         {
             if (id == null) return NotFound();
 
-            var game = await _context.Games.FindAsync(id);
+            var game = await _context.Games.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
             if (game == null) return NotFound();
 
             return View(game);
@@ -99,7 +100,7 @@ namespace GameCatalog.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!_context.Games.Any(e => e.Id == id))
+                    if (!await _context.Games.AnyAsync(e => e.Id == id))
                         return NotFound();
                     else
                         throw;
