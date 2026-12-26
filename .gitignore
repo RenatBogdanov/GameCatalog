@@ -368,3 +368,10 @@ FodyWeavers.xsd
 *.db
 *.db-shm
 *.db-wal
+
+# Local SQLite database and runtime sidecar files
+/games.db
+*.db-shm
+*.db-wal
+*.sqlite-shm
+*.sqlite-wal
