@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace GameCatalog.Models
 {
@@ -22,7 +22,7 @@ namespace GameCatalog.Models
         public string Genre { get; set; } = string.Empty;
 
         [Required]
-        [Range(1970, 2026, ErrorMessage = "Год от 1970 до 2026")]
+        [Range(1970, 2100, ErrorMessage = "Год от 1970 до 2100")]
         [Display(Name = "Год выпуска")]
         public int Year { get; set; }
 
