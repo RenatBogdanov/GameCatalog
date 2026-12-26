@@ -7,6 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The web project and the test project share a parent directory. -->
+    <Compile Remove="GameCatalog.Tests/**/*.cs" />
+    <Content Remove="GameCatalog.Tests/**" />
+    <EmbeddedResource Remove="GameCatalog.Tests/**" />
+    <None Remove="GameCatalog.Tests/**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
