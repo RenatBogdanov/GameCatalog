@@ -115,7 +115,7 @@ namespace GameCatalog.Controllers
         {
             if (id == null) return NotFound();
 
-            var game = await _context.Games.FirstOrDefaultAsync(m => m.Id == id);
+            var game = await _context.Games.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
             if (game == null) return NotFound();
 
             return View(game);
