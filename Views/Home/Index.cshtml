@@ -1,8 +1,37 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="py-5 text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">GameCatalog</h1>
+        <p class="lead col-lg-8 mx-auto">
+            Учебное веб-приложение для ведения каталога видеоигр.
+            Добавляйте игры, находите нужные записи и фильтруйте каталог по жанрам.
+        </p>
+        <a asp-controller="Games" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+            Открыть каталог
+        </a>
+    </div>
+</section>
+
+<section class="row g-4 py-4">
+    <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3">
+            <h2 class="h5">Каталог</h2>
+            <p class="mb-0">Просмотр списка игр и подробной информации о каждой записи.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3">
+            <h2 class="h5">Поиск и фильтры</h2>
+            <p class="mb-0">Поиск по названию и фильтрация записей по жанру.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="h-100 p-4 border rounded-3">
+            <h2 class="h5">Управление данными</h2>
+            <p class="mb-0">Создание, редактирование и удаление записей с серверной валидацией.</p>
+        </div>
+    </div>
+</section>
